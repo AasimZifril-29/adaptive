@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Adaptive Development Private Limited</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+            background-color: #020617;
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+        }
+
+        .input-gradient:focus {
+            border-color: #2dd4bf;
+            box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.2);
+        }
+
+        .btn-adaptive {
+            background: linear-gradient(90deg, #0ea5e9 0%, #2dd4bf 100%);
+            transition: all 0.3s ease;
+        }
+
+        .btn-adaptive:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+            box-shadow: 0 0 20px rgba(14, 165, 233, 0.4);
+        }
+
+        /* Logo Animation */
+        .logo-pulse {
+            animation: pulse-glow 3s infinite ease-in-out;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { filter: drop-shadow(0 0 5px rgba(14, 165, 233, 0.4)); }
+            50% { filter: drop-shadow(0 0 15px rgba(45, 212, 191, 0.6)); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Animated Particle Background -->
+    <canvas id="bg-canvas"></canvas>
+
+    <div class="content-wrapper">
+        <div class="w-full max-w-md">
+            <!-- Logo Area -->
+            <div class="text-center mb-8 fade-in" style="animation-delay: 0.1s;">
+                <div class="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-slate-900/80 border border-slate-700/50 mb-5 shadow-2xl relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-gradient-to-br from-sky-500/20 to-teal-400/20 opacity-50"></div>
+                    <svg viewBox="0 0 100 100" class="w-12 h-12 relative z-10 logo-pulse" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M35 30L20 50L35 70" stroke="url(#logo_grad)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M65 30L80 50L65 70" stroke="url(#logo_grad)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+                        <circle cx="50" cy="50" r="8" fill="white" class="animate-pulse" />
+                        <circle cx="50" cy="50" r="14" stroke="white" stroke-width="2" stroke-dasharray="4 4" />
+                        <defs>
+                            <linearGradient id="logo_grad" x1="20" y1="30" x2="80" y2="70" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#0ea5e9" />
+                                <stop offset="1" stop-color="#2dd4bf" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <h1 class="text-2xl font-bold text-white tracking-tight">Adaptive Development</h1>
+                <p class="text-slate-400 text-sm mt-1 uppercase tracking-widest font-light">Private Limited</p>
+            </div>
+
+            <!-- Login Card -->
+            <div class="glass-card rounded-2xl p-8 min-h-[400px] flex flex-col justify-center fade-in" style="animation-delay: 0.2s;">
+                
+                <!-- VIEW 1: LOGIN FORM -->
+                <div id="loginView">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-semibold text-white">Sign In</h2>
+                        <span class="px-2 py-1 rounded text-[10px] font-bold bg-sky-500/10 text-sky-400 border border-sky-500/20 uppercase tracking-tighter">Secure Terminal</span>
+                    </div>
+                    
+                    <form id="loginForm" class="space-y-5">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-1.5" for="email">Work Email</label>
+                            <input type="email" id="email" placeholder="name@adaptivedev.in" class="w-full px-4 py-3 rounded-lg bg-slate-900/50 border border-slate-700 text-white placeholder-slate-500 focus:outline-none input-gradient transition-all" required>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-1.5">
+                                <label class="block text-sm font-medium text-slate-300" for="password">Password</label>
+                                <button type="button" onclick="showView('forgotView')" class="text-xs text-sky-400 hover:text-sky-300 transition-colors">Forgot credentials?</button>
+                            </div>
+                            <input type="password" id="password" placeholder="••••••••" class="w-full px-4 py-3 rounded-lg bg-slate-900/50 border border-slate-700 text-white placeholder-slate-500 focus:outline-none input-gradient transition-all" required>
+                        </div>
+
+                        <div class="flex items-center">
+                            <input type="checkbox" id="remember" class="w-4 h-4 rounded border-slate-700 bg-slate-900 text-sky-500 focus:ring-sky-500/20">
+                            <label for="remember" class="ml-2 text-sm text-slate-400">Remember session</label>
+                        </div>
+
+                        <button type="submit" class="w-full btn-adaptive text-white font-semibold py-3 rounded-lg mt-2 shadow-lg shadow-sky-500/20 flex items-center justify-center gap-2 group">
+                            <span>Access Console</span>
+                            <svg xmlns="https://adaptivedev.in/" class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- VIEW 2: FORGOT PASSWORD -->
+                <div id="forgotView" class="hidden">
+                    <div class="mb-6">
+                        <h2 class="text-xl font-semibold text-white">Reset Credentials</h2>
+                        <p class="text-slate-400 text-sm mt-2">Enter your work email and we'll send you a secure recovery link.</p>
+                    </div>
+                    
+                    <form id="forgotForm" class="space-y-5">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-1.5" for="resetEmail">Work Email</label>
+                            <input type="email" id="resetEmail" placeholder="name@adaptivedev.in" class="w-full px-4 py-3 rounded-lg bg-slate-900/50 border border-slate-700 text-white placeholder-slate-500 focus:outline-none input-gradient transition-all" required>
+                        </div>
+
+                        <button type="submit" class="w-full btn-adaptive text-white font-semibold py-3 rounded-lg mt-2 shadow-lg shadow-sky-500/20">
+                            Send Recovery Link
+                        </button>
+
+                        <div class="text-center mt-4">
+                            <button type="button" onclick="showView('loginView')" class="text-sm text-slate-400 hover:text-white transition-colors flex items-center justify-center gap-2 w-full">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                                </svg>
+                                Back to Sign In
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Feedback Message -->
+                <div id="messageBox" class="hidden mt-4 p-3 rounded-lg text-xs text-center border"></div>
+
+                <div class="mt-8 pt-6 border-t border-slate-800 text-center">
+                    <p class="text-slate-500 text-[10px] leading-relaxed">
+                        This system is restricted to authorized personnel of <br>
+                        <span class="text-slate-400 font-medium">Adaptive Development Private Limited</span>.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Footer Links -->
+            <div class="flex justify-center gap-6 mt-6 fade-in" style="animation-delay: 0.3s;">
+                <a href="#" class="text-slate-500 hover:text-slate-300 text-xs transition-colors">System Support</a>
+                <a href="#" class="text-slate-500 hover:text-slate-300 text-xs transition-colors">Privacy Policy</a>
+                <a href="#" class="text-slate-500 hover:text-slate-300 text-xs transition-colors">v2.4.0</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- BACKGROUND CANVAS ANIMATION ---
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouse = { x: null, y: null, radius: 150 };
+
+        window.addEventListener('mousemove', function(e) {
+            mouse.x = e.x;
+            mouse.y = e.y;
+        });
+
+        function initCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            particles = [];
+            const numberOfParticles = (canvas.width * canvas.height) / 9000;
+            for (let i = 0; i < numberOfParticles; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 1;
+                this.speedX = Math.random() * 0.5 - 0.25;
+                this.speedY = Math.random() * 0.5 - 0.25;
+                this.color = Math.random() > 0.5 ? '#0ea5e9' : '#2dd4bf';
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.x > canvas.width || this.x < 0) this.speedX *= -1;
+                if (this.y > canvas.height || this.y < 0) this.speedY *= -1;
+
+                // Mouse interaction
+                let dx = mouse.x - this.x;
+                let dy = mouse.y - this.y;
+                let distance = Math.sqrt(dx * dx + dy * dy);
+                if (distance < mouse.radius) {
+                    if (mouse.x > this.x && this.x > 10) this.x -= 2;
+                    if (mouse.x < this.x && this.x < canvas.width - 10) this.x += 2;
+                    if (mouse.y > this.y && this.y > 10) this.y -= 2;
+                    if (mouse.y < this.y && this.y < canvas.height - 10) this.y += 2;
+                }
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function handleParticles() {
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                for (let j = i; j < particles.length; j++) {
+                    let dx = particles[i].x - particles[j].x;
+                    let dy = particles[i].y - particles[j].y;
+                    let distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < 100) {
+                        ctx.strokeStyle = particles[i].color;
+                        ctx.globalAlpha = 1 - (distance / 100);
+                        ctx.lineWidth = 0.5;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            ctx.globalAlpha = 1;
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            handleParticles();
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', initCanvas);
+        initCanvas();
+        animate();
+
+        // --- FORM LOGIC ---
+        const REDIRECT_URL = "https://adaptivedev.in/";
+
+        function showView(viewId) {
+            document.getElementById('loginView').classList.add('hidden');
+            document.getElementById('forgotView').classList.add('hidden');
+            document.getElementById('messageBox').classList.add('hidden');
+            
+            const target = document.getElementById(viewId);
+            target.classList.remove('hidden');
+            target.classList.add('fade-in');
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            handleFeedback('Verifying credentials with Adaptive Auth Service...', 'sky');
+            
+            setTimeout(() => {
+                const successMsg = `Authorization granted. Redirecting... <br><a href="${REDIRECT_URL}" target="_blank" class="underline font-bold mt-1 block">Click here if not redirected automatically</a>`;
+                handleFeedback(successMsg, 'emerald', true);
+                
+                try {
+                    window.location.href = REDIRECT_URL;
+                } catch (err) {}
+
+                setTimeout(() => {
+                    window.open(REDIRECT_URL, '_blank');
+                }, 1000);
+            }, 1500);
+        });
+
+        document.getElementById('forgotForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            handleFeedback('Searching for account...', 'sky');
+            setTimeout(() => {
+                handleFeedback('Recovery link sent! Please check your inbox.', 'emerald');
+            }, 1500);
+        });
+
+        function handleFeedback(msg, color, isHtml = false) {
+            const messageBox = document.getElementById('messageBox');
+            messageBox.className = 'mt-4 p-3 rounded-lg text-xs text-center border fade-in';
+            
+            const colorClass = color === 'sky' ? 'bg-sky-500/10 text-sky-400 border-sky-500/20' : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
+            
+            messageBox.classList.add(...colorClass.split(' '));
+            if (isHtml) {
+                messageBox.innerHTML = msg;
+            } else {
+                messageBox.textContent = msg;
+            }
+        }
+    </script>
+</body>
+</html>
